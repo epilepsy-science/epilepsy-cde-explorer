@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { useRoute, RouterView } from 'vue-router';
 import { useDuckDB } from '@/composables/useDuckDB';
 import AppFooter from '@/components/AppFooter.vue';
+import PublishReleaseButton from '@/components/PublishReleaseButton.vue';
 
 const route = useRoute();
 const { status, error } = useDuckDB();
@@ -41,6 +42,7 @@ const activeNav = computed(() => {
         </el-tag>
         <el-tag v-else-if="status === 'error'" type="danger" size="small">Data load error</el-tag>
       </div>
+      <PublishReleaseButton />
       <a
         class="app-header__parent-link"
         href="https://epilepsy.science"
